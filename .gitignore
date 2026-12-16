@@ -1,1 +1,6 @@
 tools/
+# Premium pages past the 6-page preview and unreleased chapters (see .githooks/check_premium.py).
+# Update with PREVIEW/UNRELEASED in tools/build_assets.py when a chapter's access changes.
+assets/comics/v1/c[456]/0[7-9].webp
+assets/comics/v1/c[456]/[1-9][0-9].webp
+assets/comics/v1/c7/

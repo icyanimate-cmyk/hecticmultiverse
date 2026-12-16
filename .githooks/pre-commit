@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks premium and unreleased comic pages. Turn on once per clone: git config core.hooksPath .githooks
+exec python .githooks/check_premium.py

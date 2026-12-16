@@ -12,6 +12,7 @@ Read `PRODUCT.md` (what the site is for, content rules) and `DESIGN.md` (look, t
 
 ## Adding content
 - **Chapter**: put its pages in place, run `python tools/build_assets.py`, then set `released: true` on the chapter in content.js only once it is public. Set `access: "free"` or `"premium"`.
+- **Commit guard**: `.githooks/pre-commit` refuses premium and unreleased pages (turn on once per clone: `git config core.hooksPath .githooks`). When a chapter's access changes, update `PREVIEW`/`UNRELEASED` in `tools/build_assets.py`, `FALLBACK` in `.githooks/check_premium.py` and the patterns in `.gitignore`. Never upload files through the GitHub website: that skips the guard.
 - **Premium chapter**: add it to `PREVIEW` in `tools/build_assets.py` (number of free pages), so only the preview is written into `assets/`. The full chapter lives in `../hectic-unpublished/comics/` and is delivered by the store or Patreon, never from this site. When a store or Patreon post is live, put its link in `comics[0].premium` and the buttons appear.
 - **Video**: add an entry to `videos` (first entry is the homepage feature). Leave `url` empty until the real link exists.
 - **Character**: add to `characters` with `image` and an `accent` picked from the art. No accent or no image = left out of the homepage select.
