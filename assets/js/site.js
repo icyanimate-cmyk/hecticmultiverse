@@ -104,7 +104,7 @@
         '<div class="footer-top">' +
           '<div><img src="assets/img/logo.webp" alt="Hectic Multiverse" width="116" height="64" loading="lazy"><p>Comics, animation and Roblox stories, made by InkShade and the Hectic crew.</p><p>' + esc((C.brand || {}).handle) + '</p></div>' +
           '<div><h3>Watch and read</h3><ul><li><a href="comics.html">Comic library</a></li><li><a href="videos.html">Animations</a></li><li><a href="characters.html">Characters</a></li><li><a href="news.html">News</a></li></ul></div>' +
-          '<div><h3>Support</h3><ul><li><a href="membership.html">Community</a></li>' + (L.fourthwall ? '<li><a href="shop.html">Shop</a></li>' : '') + '<li><a href="roblox.html">Games</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>' +
+          '<div><h3>Support</h3><ul><li><a href="membership.html">Community</a></li>' + (shopOpen() ? '<li><a href="shop.html">Shop</a></li>' : '') + '<li><a href="roblox.html">Games</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>' +
           '<div><h3>Follow</h3><ul>' + (social || '<li><a href="contact.html">Get in touch</a></li>') + "</ul></div>" +
         "</div>" +
         '<div class="footer-legal"><span>&copy; ' + new Date().getFullYear() + " Hectic Multiverse. All characters and artwork belong to their creators.</span><span>Roblox is a trademark of Roblox Corporation. This site is not affiliated with Roblox. <a href=\"privacy.html\">Privacy</a> &middot; <a href=\"terms.html\">Terms</a></span></div>" +
@@ -187,20 +187,40 @@
       '<div class="card__body"><span class="tag tag--line">Upcoming</span><span class="card__meta">' + esc(u.status) + "</span><h3>" + esc(u.label) + "</h3></div></article>";
   }
   function live(u) { return /^https:\/\//.test(u || "") ? u : ""; } // only real https product links become buttons
-  function premiumLinks(ch) {
-    var P = ((C.comics || [])[0] || {}).premium || {};
-    return { chapter: live(ch && ch.buy), volume: live(P.buy), patreon: live(P.patreon) };
+  /* ---------- shop (Fourthwall) ---------- */
+  // Only products with a live https:// link AND a price are on sale. ?draft on this computer shows the rest for checking.
+  var SHOP = C.shop || {};
+  var draft = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]draft\b/.test(location.search);
+  function onSale(p) { return !!(live(p.url) && p.price); }
+  function liveProducts() { return (SHOP.products || []).filter(onSale); }
+  function liveItems() { return (SHOP.items || []).filter(onSale); }
+  function shopOpen() { return liveProducts().length > 0 || liveItems().length > 0; }
+  function chapterRange(p) { var c = p.chapters; return c.length > 1 ? "Chapters " + c[0] + " to " + c[c.length - 1] : "Chapter " + c[0]; }
+  function priced(label, p) { return label + ' <span class="btn__price">' + esc(p.price) + "</span>"; }
+  // Opens Fourthwall (or Patreon) in a new tab, said out loud for screen readers.
+  function extLink(href, label, cls) {
+    return '<a class="btn ' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '<span class="sr-only"> (opens in a new tab)</span></a>';
   }
-  function premiumReady(ch) { var L = premiumLinks(ch); return !!(L.chapter || L.volume || L.patreon); }
+  function supportBtn(cls) { var u = live((C.links || {}).patreon); return u ? extLink(u, "Support the Creator on Patreon", cls) : ""; }
+
+  function premiumLinks(ch) {
+    var P = ((C.comics || [])[0] || {}).premium || {}, sale = liveProducts();
+    function pick(set) { return sale.filter(function (p) { return (p.chapters.length > 1) === set && (!ch || p.chapters.indexOf(ch.n) > -1); })[0]; }
+    return { chapter: ch && pick(false), set: pick(true), patreon: live(P.patreon) };
+  }
+  function premiumReady(ch) { var L = premiumLinks(ch); return !!(L.chapter || L.set || L.patreon); }
   // Where a premium chapter can be read in full (ch = a chapter in the reader, none = the library).
-  // Store buttons appear only once a product link is filled in; Patreon support is always offered, with no promised perks.
+  // Store buttons appear only once a product is on sale; Patreon support is always offered, with no promised perks.
   function premiumOptions(primary, ch) {
     var L = premiumLinks(ch), first = true;
-    function b(href, label, ext) { var cls = primary && first ? "btn--primary" : "btn--secondary"; first = false; return '<a class="btn ' + cls + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a>"; }
-    var btns = (L.chapter ? b(L.chapter, "Buy Chapter " + ch.n, 1) : "") + (L.volume ? b(L.volume, "Buy Volume 1", 1) : "") + (L.patreon ? b(L.patreon, "Read it on Patreon", 1) : "");
-    if (!btns) btns = b("contact.html?topic=patreon", "Tell me when it opens");
-    var sup = live((C.links || {}).patreon);
-    return btns + (sup && !L.patreon ? '<a class="btn btn--ghost" href="' + esc(sup) + '" target="_blank" rel="noopener">Support Hectic on Patreon</a>' : "");
+    function cls() { var c = primary && first ? "btn--primary" : "btn--secondary"; first = false; return c; }
+    var btns = ch
+      ? (L.chapter ? extLink(L.chapter.url, priced("Buy Full Chapter", L.chapter), cls()) : "") +
+        (L.set ? extLink(L.set.url, priced("Get " + chapterRange(L.set), L.set), cls()) : "")
+      : (shopOpen() ? '<a class="btn ' + cls() + '" href="shop.html">Buy the full chapters</a>' : "");
+    btns += L.patreon ? extLink(L.patreon, "Read it on Patreon", cls()) : "";
+    if (!btns) btns = '<a class="btn ' + cls() + '" href="contact.html?topic=patreon">Tell me when it opens</a>';
+    return btns + (L.patreon ? "" : supportBtn("btn--ghost"));
   }
 
   function charCard(c, i) {
@@ -455,13 +475,55 @@
   function news() { fill("#news-list", (C.news || []).map(newsItem).join("")); }
 
   function shop() {
-    var items = (C.shop || {}).items || [];
-    var url = (C.links || {}).fourthwall;
+    var byN = {}; chapters().forEach(function (c) { byN[c.n] = c; });
+    var list = (SHOP.products || []).filter(function (p) { return onSale(p) || draft; });
+    var items = (SHOP.items || []).filter(function (x) { return onSale(x) || draft; });
+    function chs(p) { return p.chapters.map(function (n) { return byN[n]; }).filter(Boolean); }
+    function buy(p, label) {
+      return onSale(p) ? extLink(p.url, label, "btn--primary") : '<span class="btn btn--primary" aria-disabled="true">Not on sale yet</span>';
+    }
+    function price(p) { return '<p class="shop-price">' + (p.price ? esc(p.price) : '<span class="shop-price__tbc">Price to be set</span>') + "</p>"; }
+    function preview(c) { return '<a class="btn btn--ghost" href="read.html#v1-c' + c.n + '-p1">Read the free preview</a>'; }
+
+    var feat = list.filter(function (p) { return p.featured && chs(p).length; })[0];
+    if (feat) {
+      var fc = chs(feat), pages = fc.reduce(function (s, c) { return s + c.total; }, 0);
+      fill("#shop-feature",
+        '<article class="shop-feature" id="' + esc(feat.id) + '" aria-labelledby="feat-h">' +
+          '<div class="shop-feature__covers" aria-hidden="true">' + fc.map(function (c) { return '<img src="' + esc(c.cover) + '" alt="" width="425" height="550">'; }).join("") + "</div>" +
+          '<div class="shop-feature__body">' +
+            '<span class="tag tag--gold">' + esc(feat.format) + "</span>" +
+            '<h2 id="feat-h" class="outline">' + esc(chapterRange(feat)) + "</h2>" +
+            '<p class="shop-feature__sub">' + esc((((C.comics || [])[0]) || {}).title || "Hectic Adventures") + " &middot; " + pages + " pages</p>" +
+            '<ol class="shop-contents">' + fc.map(function (c) { return "<li><b>Chapter " + c.n + "</b> " + esc(c.title) + "<span>" + c.total + " pages</span></li>"; }).join("") + "</ol>" +
+            price(feat) +
+            '<div class="btn-row">' + buy(feat, "Get the Digital Edition") + preview(fc[0]) + "</div>" +
+          "</div></article>");
+    }
+
+    var singles = list.filter(function (p) { return p !== feat && chs(p).length; });
+    fill("#shop-chapters", singles.map(function (p) {
+      var c = chs(p)[0];
+      return '<article class="shop-row" id="' + esc(p.id) + '">' +
+        '<a class="shop-row__cover" href="read.html#v1-c' + c.n + '-p1" tabindex="-1" aria-hidden="true"><img src="' + esc(c.cover) + '" alt="" loading="lazy" width="425" height="550"></a>' +
+        '<div class="shop-row__info"><span class="card__meta">Chapter ' + c.n + " &middot; " + c.total + " pages</span>" +
+          "<h3>" + esc(c.title) + "</h3>" +
+          '<p class="card__text">The full chapter as a PDF. Pages 1 to ' + c.pages.length + " are free to read here first.</p></div>" +
+        '<div class="shop-row__buy">' + price(p) + '<div class="btn-row">' + buy(p, "Buy Full Chapter") + preview(c) + "</div></div>" +
+        "</article>";
+    }).join(""));
+
     fill("#shop-items", items.length ? '<div class="grid grid--4">' + items.map(function (x) {
-      return '<a class="card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><div class="card__media ratio-sq"><img src="' + esc(x.image) + '" alt="" loading="lazy"></div><div class="card__body"><h3>' + esc(x.name) + '</h3><span class="card__meta">' + esc(x.price) + "</span></div></a>";
-    }).join("") + "</div>" : '<div class="panel"><span class="tag tag--gold">Coming soon</span><h3>The Hectic store is being stocked</h3><p>Merch will be sold through Fourthwall. Leave your email and we will tell you when the first drop is live.</p>' +
-      (url ? '<a class="btn btn--primary" href="' + esc(url) + '" target="_blank" rel="noopener">Visit the store</a>' : '<a class="btn btn--primary" href="contact.html?topic=merch">Tell me when it opens</a>') + "</div>");
+      return '<article class="card"><div class="card__media ratio-1x1"><img src="' + esc(x.image) + '" alt="" loading="lazy"></div><div class="card__body"><h3>' + esc(x.name) + "</h3>" + price(x) + buy(x, "Buy now") + "</div></article>";
+    }).join("") + "</div>" : "");
+
+    ["#shop-feature", "#shop-chapters", "#shop-items"].forEach(function (id) { var g = $(id); if (g && !g.children.length) g.closest("[data-group]").hidden = true; });
+    var any = feat || singles.length || items.length;
+    $("#shop-empty").hidden = !!any;
+    $("#shop-draft").hidden = !draft;
+    fill("#shop-support", supportBtn("btn--primary") + (live(SHOP.store) ? extLink(SHOP.store, "Visit the Fourthwall store", "btn--secondary") : "") + '<a class="btn btn--ghost" href="read.html#v1-c1-p1">Read Chapters 1 to 3 free</a>');
   }
+
 
   function contact() {
     var topic = new URLSearchParams(location.search).get("topic");
@@ -493,8 +555,7 @@
     var img = $("#page-img"), sel = $("#page-select"), chSel = $("#chapter-select"), stage = $("#reader-stage");
     var state = { i: 0, p: 1 }; // i: index into released chapters, p: page number
     var reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    var patreon = (C.links || {}).patreon;
-    var patreonBtn = patreon ? '<a class="btn btn--secondary" href="' + esc(patreon) + '" target="_blank" rel="noopener">Support Hectic on Patreon</a>' : "";
+    var patreonBtn = supportBtn("btn--secondary");
     if (!chs.length) { $("#reader-title").textContent = "No chapters are out yet"; return; }
 
     function hash(i, p) { return "#v1-c" + chs[i].n + "-p" + p; }
@@ -530,7 +591,7 @@
       $("#chapter-end").hidden = !last;
       if (last && ch.premium) {
         $("#chapter-end").innerHTML = "<p><b>That's the free preview of Chapter " + ch.n + ".</b> The other " + (ch.total - ch.pages.length) +
-          " pages are premium. " + (premiumReady(ch) ? "Get the full chapter below." : "They'll be available to buy or through Patreon once those open.") + "</p><div class=\"btn-row\">" + premiumOptions(true, ch) +
+          " pages are premium. " + (premiumReady(ch) ? "Continue the adventure with the full chapter." : "They'll be available to buy or through Patreon once those open.") + "</p><div class=\"btn-row\">" + premiumOptions(true, ch) +
           (next ? '<a class="btn btn--ghost" href="' + hash(state.i + 1, 1) + '">Preview Chapter ' + next.n + "</a>" : '<a class="btn btn--ghost" href="comics.html">Back to the library</a>') + "</div>";
       } else if (last) {
         $("#chapter-end").innerHTML = next
@@ -589,6 +650,7 @@
   }
 
   /* ---------- boot ---------- */
+  if (shopOpen() || page === "shop") NAV.splice(6, 0, ["shop", "shop.html", "Shop"]);
   renderChrome();
   applyLinks();
   ({ home: home, comics: comics, characters: characters, videos: videos, roblox: roblox, membership: membership, news: news, shop: shop, contact: contact, read: reader }[page] || function () {})();

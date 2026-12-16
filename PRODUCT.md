@@ -18,7 +18,7 @@ Young readers and viewers who find Hectic on YouTube, TikTok, Instagram or Roblo
 - No invented lore, powers, relationships, stats or bios. Unknown profiles say "Profile coming soon".
 - No fake video URLs. Videos without a link or file stay out until one is provided.
 - Membership tiers stay hidden (drafts live outside the site in hectic-unpublished) (`membership.published: false`) until prices and perks are approved.
-- The Fourthwall shop stays hidden until `links.fourthwall` is set.
+- The Fourthwall shop and its nav link stay hidden until a product in `shop.products` has a live link and a price. Fourthwall handles checkout and file delivery; this site only links to it.
 - Never regenerate or redesign the characters. Use the owner's artwork only.
 - Nothing is pushed, deployed or published without the owner's approval.
 

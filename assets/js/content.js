@@ -21,7 +21,6 @@ window.HECTIC = {
   links: {
     youtube: "https://www.youtube.com/@hecticcorp",
     patreon: "https://www.patreon.com/cw/Hectic456",
-    fourthwall: "", // hidden until the store opens
     roblox: "https://www.roblox.com/communities/14600539/Hectic-ROBLOX", // Roblox community
     robloxGame: "", // TBC
     discord: "https://discord.gg/jp9pKGQKg4",
@@ -85,27 +84,25 @@ window.HECTIC = {
   // Only chapters with released: true appear on the site.
   // access: "free" (every page here) or "premium" (a short preview here; the full
   // chapter is never in this folder: see PREVIEW in tools/build_assets.py).
-  // Store links: leave "" until the product page is live and confirmed; buttons
-  // appear on their own once an https:// link is filled in.
-  //   chapters[n].buy  = that chapter's product page ("Buy Chapter n")
-  //   premium.buy      = the whole-volume product page ("Buy Volume 1")
-  //   premium.patreon  = a Patreon post or collection with the full chapters
-  // The general "Support Hectic on Patreon" button uses links.patreon and promises no perks.
+  // Premium chapters are sold through the shop (see shop.products below); their
+  // buttons appear on their own once a product has a live https:// link.
+  //   premium.patreon = a Patreon post or collection with the full chapters
+  // The general "Support the Creator on Patreon" button uses links.patreon and promises no perks.
   comics: [
     {
       id: "v1",
       title: "Hectic Adventures Volume 1",
       status: "Ongoing",
       cover: "assets/img/cover-v1.webp",
-      premium: { buy: "", patreon: "" },
+      premium: { patreon: "" },
       blurb: "InkShade, a former member of the Alpha Wolves, travels across Robloxia to find the Moonstone. The sets were built in Roblox Studio and posed with Moon Animator.",
       chapters: {
         1: { released: true, access: "free", title: "InkShade's Journey Begins", cover: "assets/comics/v1/c1/02.webp" },
         2: { released: true, access: "free", title: "Crazy Places", cover: "assets/comics/v1/c2/02.webp" },
         3: { released: true, access: "free", title: "Donut Order", cover: "assets/comics/v1/c3/02.webp" },
-        4: { released: true, access: "premium", buy: "", title: "Competition Awaits", cover: "assets/comics/v1/c4/02.webp" },
-        5: { released: true, access: "premium", buy: "", title: "InkShade's Backstory", cover: "assets/comics/v1/c5/02.webp" },
-        6: { released: true, access: "premium", buy: "", title: "The Start of an Empire", cover: "assets/comics/v1/c6/02.webp" },
+        4: { released: true, access: "premium", title: "Competition Awaits", cover: "assets/comics/v1/c4/02.webp" },
+        5: { released: true, access: "premium", title: "InkShade's Backstory", cover: "assets/comics/v1/c5/02.webp" },
+        6: { released: true, access: "premium", title: "The Start of an Empire", cover: "assets/comics/v1/c6/02.webp" },
       },
       // Announced but not out: shown as "Coming soon" cards, no pages, no titles until they are public.
       upcoming: [
@@ -195,8 +192,23 @@ window.HECTIC = {
       text: "Dates to be confirmed.", image: "assets/img/char-teal.webp", href: "characters.html" },
   ],
 
-  // Merch. Leave items empty until the Fourthwall store is live.
+  // Shop (Fourthwall). Checkout and file delivery happen on Fourthwall; this site only links to it.
+  // A product appears on the site only once BOTH its url (the live Fourthwall product page, https://)
+  // and its price are filled in. Leave them "" until the product is public on Fourthwall.
+  // Preview unpublished products locally with http://127.0.0.1:8765/shop.html?draft
+  // Chapter titles, covers and page counts come from comics above; write only what is on sale.
   shop: {
-    items: [], // e.g. { name: "InkShade tee", price: "£22", image: "...", url: "https://..." }
+    store: "", // the Fourthwall shop's home page, once it is public
+    products: [
+      { id: "ch4-6", chapters: [4, 5, 6], name: "Hectic Adventures Chapters 4 to 6", featured: true,
+        format: "Digital edition (PDF)", price: "", url: "" },
+      { id: "ch4", chapters: [4], format: "Digital edition (PDF)", price: "", url: "" },
+      { id: "ch5", chapters: [5], format: "Digital edition (PDF)", price: "", url: "" },
+      { id: "ch6", chapters: [6], format: "Digital edition (PDF)", price: "", url: "" },
+      // Volume 1 complete edition: add once Volume 1 is finished, e.g.
+      // { id: "v1", chapters: [1, 2, 3, 4, 5, 6, 7], name: "Hectic Adventures Volume 1", format: "...", price: "", url: "" },
+    ],
+    // Merch and printed comics: each shows only once it has a url and a price.
+    items: [], // e.g. { name: "InkShade tee", price: "£22", image: "assets/img/...", url: "https://..." }
   },
 };
