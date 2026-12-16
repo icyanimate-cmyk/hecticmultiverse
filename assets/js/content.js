@@ -110,6 +110,9 @@ window.HECTIC = {
       // Announced but not out: shown as "Coming soon" cards, no pages, no titles until they are public.
       upcoming: [
         { label: "Chapter 7", status: "Coming soon" },
+        { label: "Chapter 8", status: "Coming soon" },
+        { label: "Chapter 9", status: "Coming soon" },
+        { label: "Chapter 10", status: "Coming soon" },
         { label: "Volume 2", status: "Release date to be confirmed" },
       ],
     },
