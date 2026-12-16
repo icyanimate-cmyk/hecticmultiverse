@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Hectic Multiverse</title>
+<meta name="description" content="Get in touch with the Hectic Multiverse team for collaborations, press or questions.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#0d0a14">
+<meta property="og:title" content="Contact | Hectic Multiverse">
+<meta property="og:description" content="Get in touch with the Hectic Multiverse team for collaborations, press or questions.">
+<meta property="og:image" content="https://icyanimate-cmyk.github.io/hecticmultiverse/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="InkShade beside the Hectic Multiverse logo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hectic Multiverse">
+<meta property="og:url" content="https://icyanimate-cmyk.github.io/hecticmultiverse/contact.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://icyanimate-cmyk.github.io/hecticmultiverse/contact.html">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Bangers-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="contact">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="announce"></div>
+<header class="site-header" id="site-header">
+  <div class="wrap"><a class="brand-link" href="index.html"><img src="assets/img/logo.webp" alt="Hectic Multiverse home" width="160" height="88"></a>
+  <noscript><nav class="nav" aria-label="Main" style="display:flex;flex-wrap:wrap"><a href="comics.html">Comics</a><a href="characters.html">Characters</a><a href="videos.html">Videos</a><a href="roblox.html">Roblox</a><a href="news.html">News</a><a href="membership.html">Membership</a><a href="about.html">About</a></nav></noscript></div>
+</header>
+<main id="main">
+<section class="page-hero halftone">
+  <div class="wrap"><h1 class="outline">Contact</h1><p>Questions, collaborations or press: send a message and the Hectic team will reply.</p></div>
+</section>
+<section class="section" aria-labelledby="form-h">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2 id="form-h" class="outline" style="font-size:clamp(36px,4vw,52px);margin-bottom:24px">Send a message</h2>
+      <form class="form" id="contact-form" novalidate>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required><span class="field__error" id="c-name-err" hidden>Enter your name.</span></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="field__error" id="c-email-err" hidden>Enter an email address like name@example.com.</span></div>
+        <div class="field"><label for="c-topic">Topic</label>
+          <select id="c-topic" name="topic"><option value="general">General question</option><option value="collab">Collaboration</option><option value="press">Press</option><option value="patreon">Membership launch</option><option value="merch">Merch launch</option></select></div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea><span class="field__error" id="c-msg-err" hidden>Write a message.</span></div>
+        <div><button class="btn btn--primary" type="submit">Send message</button></div>
+        <p class="form__note" id="form-status" role="status"></p>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Email</h3>
+      <p id="contact-email"></p>
+      <p>For Roblox questions, the dev log on the <a class="link" href="roblox.html">Roblox page</a> has the latest.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/comics-data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

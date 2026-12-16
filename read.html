@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reader | Hectic Adventures</title>
+<meta name="description" content="Read Hectic Adventures Volume 1 page by page.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#0d0a14">
+<meta property="og:title" content="Reader | Hectic Adventures">
+<meta property="og:description" content="Read Hectic Adventures Volume 1 page by page.">
+<meta property="og:image" content="https://icyanimate-cmyk.github.io/hecticmultiverse/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="InkShade beside the Hectic Multiverse logo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hectic Multiverse">
+<meta property="og:url" content="https://icyanimate-cmyk.github.io/hecticmultiverse/read.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://icyanimate-cmyk.github.io/hecticmultiverse/read.html">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Bangers-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="read">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="announce"></div>
+<header class="site-header" id="site-header">
+  <div class="wrap"><a class="brand-link" href="index.html"><img src="assets/img/logo.webp" alt="Hectic Multiverse home" width="160" height="88"></a>
+  <noscript><nav class="nav" aria-label="Main" style="display:flex;flex-wrap:wrap"><a href="comics.html">Comics</a><a href="characters.html">Characters</a><a href="videos.html">Videos</a><a href="roblox.html">Roblox</a><a href="news.html">News</a><a href="membership.html">Membership</a><a href="about.html">About</a></nav></noscript></div>
+</header>
+<main id="main">
+<section class="reader" aria-labelledby="reader-title">
+  <div class="reader__bar">
+    <div class="wrap reader__bar-inner">
+      <a class="btn btn--ghost" href="comics.html">&larr; Library</a>
+      <h1 id="reader-title" class="reader__title">Hectic Adventures</h1>
+      <div class="reader__chapters">
+        <button class="btn btn--ghost reader__ch-btn" id="prev-ch" type="button" aria-label="Previous chapter">&lsaquo;<span class="reader__ch-txt"> Chapter</span></button>
+        <label class="sr-only" for="chapter-select">Chapter</label>
+        <select id="chapter-select" class="reader__select"></select>
+        <button class="btn btn--ghost reader__ch-btn" id="next-ch" type="button" aria-label="Next chapter"><span class="reader__ch-txt">Chapter </span>&rsaquo;</button>
+      </div>
+      <button class="btn btn--ghost reader__fs" id="fullscreen" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+    </div>
+  </div>
+  <div class="reader__stage" id="reader-stage">
+    <img id="page-img" class="reader__page" src="assets/comics/v1/c1/01.webp" alt="" width="1100" height="1424" fetchpriority="high" decoding="async">
+  </div>
+  <div class="reader__controls wrap">
+    <button class="btn btn--secondary" id="prev" type="button">&larr; Previous</button>
+    <label class="sr-only" for="page-select">Page</label>
+    <select id="page-select" class="reader__select"></select>
+    <button class="btn btn--primary" id="next" type="button">Next &rarr;</button>
+  </div>
+  <div class="reader__end wrap" id="chapter-end" hidden></div>
+  <p class="reader__hint wrap">Use the arrow keys, swipe, or tap the left or right side of the page.</p>
+</section>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/comics-data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
