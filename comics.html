@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comic library | Hectic Multiverse</title>
-<meta name="description" content="Read every chapter of Hectic Adventures Volume 1 free, made in Roblox Studio.">
+<meta name="description" content="Hectic Adventures Volume 1, made in Roblox Studio: read Chapters 1 to 3 free and preview Chapters 4 to 6.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="gaming">
 <meta name="theme-color" content="#0d0a14">
 <meta property="og:title" content="Comic library | Hectic Multiverse">
-<meta property="og:description" content="Read every chapter of Hectic Adventures Volume 1 free, made in Roblox Studio.">
+<meta property="og:description" content="Hectic Adventures Volume 1, made in Roblox Studio: read Chapters 1 to 3 free and preview Chapters 4 to 6.">
 <meta property="og:image" content="https://icyanimate-cmyk.github.io/hecticmultiverse/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 </header>
 <main id="main">
 <section class="page-hero halftone">
-  <div class="wrap"><h1 class="outline">Comic library</h1><p>Every chapter of Hectic Adventures, free to read on any screen. Pick a chapter or start from page one.</p></div>
+  <div class="wrap"><h1 class="outline">Comic library</h1><p>Chapters 1 to 3 are free to read on any screen. Chapters 4 to 6 are premium, with a free preview of each.</p></div>
 </section>
 <section class="section" aria-labelledby="vol-title">
   <div class="wrap">
@@ -47,8 +47,21 @@
         <div class="btn-row"><a class="btn btn--primary" href="read.html#v1-c1-p1">Start reading</a></div>
       </div>
     </div>
-    <h2 class="outline" style="font-size:clamp(36px,4vw,52px);margin-bottom:24px">Chapters</h2>
-    <div class="grid grid--chapters" id="chapter-grid"></div>
+    <div class="chapter-group" data-group>
+      <h2 class="outline chapter-group__title">Free chapters</h2>
+      <p class="chapter-group__note">Every page, free to read.</p>
+      <div class="grid grid--chapters" id="chapter-grid"></div>
+    </div>
+    <div class="chapter-group" data-group>
+      <h2 class="outline chapter-group__title">Premium chapters</h2>
+      <p class="chapter-group__note" id="premium-note">Read the first pages free. The full chapters will be available to buy or through Patreon once those open.</p>
+      <div class="btn-row" id="premium-options"></div>
+      <div class="grid grid--chapters" id="premium-grid"></div>
+    </div>
+    <div class="chapter-group" data-group>
+      <h2 class="outline chapter-group__title">Coming soon</h2>
+      <div class="grid grid--chapters" id="upcoming-grid"></div>
+    </div>
   </div>
 </section>
 </main>

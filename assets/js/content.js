@@ -42,7 +42,7 @@ window.HECTIC = {
 
   home: {
     title: "Hectic Adventures",
-    lead: "Comics, animation and Roblox stories from the Hectic Multiverse. Follow InkShade across Robloxia in Hectic Adventures, free to read here.",
+    lead: "Comics, animation and Roblox stories from the Hectic Multiverse. Follow InkShade across Robloxia in Hectic Adventures: the first three chapters are free to read here.",
   },
 
   // Upcoming releases. Only add a date once it is confirmed; status shows until then.
@@ -82,23 +82,36 @@ window.HECTIC = {
   ],
 
   // Comic library. Pages come from comics-data.js; this adds titles and covers.
-  // Only chapters with released: true appear on the site. Flip a chapter to
-  // true once it is public (Chapters 1-6 are live on GlobalComix).
+  // Only chapters with released: true appear on the site.
+  // access: "free" (every page here) or "premium" (a short preview here; the full
+  // chapter is never in this folder: see PREVIEW in tools/build_assets.py).
+  // Store links: leave "" until the product page is live and confirmed; buttons
+  // appear on their own once an https:// link is filled in.
+  //   chapters[n].buy  = that chapter's product page ("Buy Chapter n")
+  //   premium.buy      = the whole-volume product page ("Buy Volume 1")
+  //   premium.patreon  = a Patreon post or collection with the full chapters
+  // The general "Support Hectic on Patreon" button uses links.patreon and promises no perks.
   comics: [
     {
       id: "v1",
       title: "Hectic Adventures Volume 1",
       status: "Ongoing",
       cover: "assets/img/cover-v1.webp",
+      premium: { buy: "", patreon: "" },
       blurb: "InkShade, a former member of the Alpha Wolves, travels across Robloxia to find the Moonstone. The sets were built in Roblox Studio and posed with Moon Animator.",
       chapters: {
-        1: { released: true, title: "InkShade's Journey Begins", cover: "assets/comics/v1/c1/02.webp" },
-        2: { released: true, title: "Crazy Places", cover: "assets/comics/v1/c2/02.webp" },
-        3: { released: true, title: "Donut Order", cover: "assets/comics/v1/c3/02.webp" },
-        4: { released: true, title: "Competition Awaits", cover: "assets/comics/v1/c4/02.webp" },
-        5: { released: true, title: "InkShade's Backstory", cover: "assets/comics/v1/c5/02.webp" },
-        6: { released: true, title: "The Start of an Empire", cover: "assets/comics/v1/c6/02.webp" },
+        1: { released: true, access: "free", title: "InkShade's Journey Begins", cover: "assets/comics/v1/c1/02.webp" },
+        2: { released: true, access: "free", title: "Crazy Places", cover: "assets/comics/v1/c2/02.webp" },
+        3: { released: true, access: "free", title: "Donut Order", cover: "assets/comics/v1/c3/02.webp" },
+        4: { released: true, access: "premium", buy: "", title: "Competition Awaits", cover: "assets/comics/v1/c4/02.webp" },
+        5: { released: true, access: "premium", buy: "", title: "InkShade's Backstory", cover: "assets/comics/v1/c5/02.webp" },
+        6: { released: true, access: "premium", buy: "", title: "The Start of an Empire", cover: "assets/comics/v1/c6/02.webp" },
       },
+      // Announced but not out: shown as "Coming soon" cards, no pages, no titles until they are public.
+      upcoming: [
+        { label: "Chapter 7", status: "Coming soon" },
+        { label: "Volume 2", status: "Release date to be confirmed" },
+      ],
     },
   ],
 

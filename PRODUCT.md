@@ -13,6 +13,7 @@ Young readers and viewers who find Hectic on YouTube, TikTok, Instagram or Roblo
 
 ## Content rules (from the owner, keep them)
 - Only publicly released chapters appear. A chapter shows once `released: true` is set in `content.js`.
+- Freemium: Chapters 1-3 are free in full; Chapters 4-6 are premium, with the first 6 pages as a free preview. Never say the whole series is free. Paid access is sold and delivered off this site (no client-side paywall: a static host serves every file it has).
 - No countdown until an exact date, time and time zone are confirmed.
 - No invented lore, powers, relationships, stats or bios. Unknown profiles say "Profile coming soon".
 - No fake video URLs. Videos without a link or file stay out until one is provided.

@@ -168,13 +168,39 @@
     var vol = (C.comics || [])[0] || { chapters: {} };
     return COMICS.filter(function (c) { return c.volume === 1 && (vol.chapters[c.chapter] || {}).released; }).map(function (c) {
       var meta = vol.chapters[c.chapter] || {};
-      return { n: c.chapter, pages: c.pages, title: meta.title || "Chapter " + c.chapter, cover: meta.cover || c.pages[1] || c.pages[0] };
+      var premium = meta.access === "premium";
+      return { n: c.chapter, pages: c.pages, total: c.total || c.pages.length, premium: premium, buy: meta.buy || "", title: meta.title || "Chapter " + c.chapter, cover: meta.cover || c.pages[1] || c.pages[0] };
     });
+  }
+  function accessTag(ch) {
+    return ch.premium ? '<span class="tag">Premium &middot; preview</span>' : '<span class="tag tag--gold">Free</span>';
   }
   function chapterCard(ch) {
     return '<a class="card" href="read.html#v1-c' + ch.n + '-p1">' +
       '<div class="card__media ratio-page"><img src="' + esc(ch.cover) + '" alt="" loading="lazy" width="425" height="550"></div>' +
-      '<div class="card__body"><span class="card__meta">Chapter ' + ch.n + " &middot; " + ch.pages.length + " pages</span><h3>" + esc(ch.title) + "</h3></div></a>";
+      '<div class="card__body">' + accessTag(ch) + '<span class="card__meta">Chapter ' + ch.n + " &middot; " +
+      (ch.premium ? ch.pages.length + " of " + ch.total + " pages free" : ch.pages.length + " pages") + "</span><h3>" + esc(ch.title) + "</h3></div></a>";
+  }
+  function upcomingCard(u, cover) {
+    return '<article class="card card--upcoming">' +
+      '<div class="card__media ratio-page"><img src="' + esc(cover) + '" alt="" loading="lazy" width="425" height="550"></div>' +
+      '<div class="card__body"><span class="tag tag--line">Upcoming</span><span class="card__meta">' + esc(u.status) + "</span><h3>" + esc(u.label) + "</h3></div></article>";
+  }
+  function live(u) { return /^https:\/\//.test(u || "") ? u : ""; } // only real https product links become buttons
+  function premiumLinks(ch) {
+    var P = ((C.comics || [])[0] || {}).premium || {};
+    return { chapter: live(ch && ch.buy), volume: live(P.buy), patreon: live(P.patreon) };
+  }
+  function premiumReady(ch) { var L = premiumLinks(ch); return !!(L.chapter || L.volume || L.patreon); }
+  // Where a premium chapter can be read in full (ch = a chapter in the reader, none = the library).
+  // Store buttons appear only once a product link is filled in; Patreon support is always offered, with no promised perks.
+  function premiumOptions(primary, ch) {
+    var L = premiumLinks(ch), first = true;
+    function b(href, label, ext) { var cls = primary && first ? "btn--primary" : "btn--secondary"; first = false; return '<a class="btn ' + cls + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a>"; }
+    var btns = (L.chapter ? b(L.chapter, "Buy Chapter " + ch.n, 1) : "") + (L.volume ? b(L.volume, "Buy Volume 1", 1) : "") + (L.patreon ? b(L.patreon, "Read it on Patreon", 1) : "");
+    if (!btns) btns = b("contact.html?topic=patreon", "Tell me when it opens");
+    var sup = live((C.links || {}).patreon);
+    return btns + (sup && !L.patreon ? '<a class="btn btn--ghost" href="' + esc(sup) + '" target="_blank" rel="noopener">Support Hectic on Patreon</a>' : "");
   }
 
   function charCard(c, i) {
@@ -214,21 +240,22 @@
   /* ---------- pages ---------- */
   function home() {
     var chs = chapters();
-    var total = chs.reduce(function (s, c) { return s + c.pages.length; }, 0);
+    var total = chs.reduce(function (s, c) { return s + c.total; }, 0);
     fill("#home-pages", String(total));
     fill("#home-chapter-count", String(chs.length));
 
     var last = chs[chs.length - 1];
     if (last) fill("#home-latest",
       '<a class="latest" href="read.html#v1-c' + last.n + '-p1"><img src="' + esc(last.cover) + '" alt="" width="425" height="550" loading="lazy">' +
-      '<span class="latest__body"><span class="card__meta">Latest &middot; Chapter ' + last.n + "</span><h3>" + esc(last.title) + '</h3><span class="latest__go">Read Chapter ' + last.n + " &rarr;</span></span></a>");
+      '<span class="latest__body">' + accessTag(last) + '<span class="card__meta">Latest &middot; Chapter ' + last.n + "</span><h3>" + esc(last.title) + '</h3><span class="latest__go">' + (last.premium ? "Read the preview" : "Read Chapter " + last.n) + " &rarr;</span></span></a>");
     fill("#home-chapters", chs.map(function (ch) {
-      return '<li><a href="read.html#v1-c' + ch.n + '-p1"><img src="' + esc(ch.cover) + '" alt="" width="425" height="550" loading="lazy"><span><b>' + ch.n + "</b>" + esc(ch.title) + "</span></a></li>";
+      return '<li><a href="read.html#v1-c' + ch.n + '-p1"><img src="' + esc(ch.cover) + '" alt="" width="425" height="550" loading="lazy"><span><b>' + ch.n + "</b>" + esc(ch.title) + (ch.premium ? ' <i class="strip__tag">Preview</i>' : ' <i class="strip__tag strip__tag--free">Free</i>') + "</span></a></li>";
     }).join(""));
     var prog = getProgress();
     var pch = prog && chs.filter(function (c) { return c.n === prog.c; })[0];
     var cont = $("#home-continue");
     if (pch && cont) {
+      prog.p = Math.min(prog.p, pch.pages.length); // a saved page may now sit past a premium preview
       cont.innerHTML = 'You stopped at <a class="link" href="read.html#v1-c' + pch.n + "-p" + prog.p + '">Chapter ' + pch.n + ", page " + prog.p + "</a>";
       cont.hidden = false;
     }
@@ -299,8 +326,14 @@
     var chs = chapters();
     fill("#vol-title", esc(vol.title));
     fill("#vol-blurb", esc(vol.blurb));
-    fill("#vol-facts", '<div><b>' + chs.length + "</b>chapters</div><div><b>" + chs.reduce(function (s, c) { return s + c.pages.length; }, 0) + "</b>pages</div><div><b>Free</b>to read</div>");
-    fill("#chapter-grid", chs.map(chapterCard).join(""));
+    var free = chs.filter(function (c) { return !c.premium; }), prem = chs.filter(function (c) { return c.premium; });
+    fill("#vol-facts", '<div><b>' + free.length + "</b>free chapters</div><div><b>" + prem.length + "</b>premium chapters</div><div><b>" + chs.reduce(function (s, c) { return s + c.total; }, 0) + "</b>pages</div>");
+    fill("#chapter-grid", free.map(chapterCard).join(""));
+    fill("#premium-grid", prem.map(chapterCard).join(""));
+    fill("#premium-options", premiumOptions(false));
+    if (premiumReady()) fill("#premium-note", "Read the first pages free, then get the full chapters below.");
+    fill("#upcoming-grid", (vol.upcoming || []).map(function (u) { return upcomingCard(u, vol.cover); }).join(""));
+    ["#chapter-grid", "#premium-grid", "#upcoming-grid"].forEach(function (id) { var g = $(id); if (g && !g.children.length) g.closest("[data-group]").hidden = true; });
   }
 
   function bindCharacters() {
@@ -476,9 +509,9 @@
     }
     function render(dir) {
       var ch = chs[state.i], next = chs[state.i + 1], prev = chs[state.i - 1];
-      $("#reader-title").textContent = "Chapter " + ch.n + ": " + ch.title;
+      $("#reader-title").textContent = "Chapter " + ch.n + ": " + ch.title + (ch.premium ? " (preview)" : "");
       document.title = "Chapter " + ch.n + ", page " + state.p + " | Hectic Adventures";
-      sel.innerHTML = ch.pages.map(function (_, k) { return '<option value="' + (k + 1) + '"' + (k + 1 === state.p ? " selected" : "") + ">Page " + (k + 1) + " / " + ch.pages.length + "</option>"; }).join("");
+      sel.innerHTML = ch.pages.map(function (_, k) { return '<option value="' + (k + 1) + '"' + (k + 1 === state.p ? " selected" : "") + ">Page " + (k + 1) + " / " + ch.total + (ch.premium ? " (preview)" : "") + "</option>"; }).join("");
       chSel.value = String(state.i);
       img.alt = "Hectic Adventures Volume 1, Chapter " + ch.n + ", page " + state.p;
       img.src = ch.pages[state.p - 1];
@@ -495,9 +528,13 @@
       $("#prev-ch").disabled = !prev;
       $("#next-ch").disabled = !next;
       $("#chapter-end").hidden = !last;
-      if (last) {
+      if (last && ch.premium) {
+        $("#chapter-end").innerHTML = "<p><b>That's the free preview of Chapter " + ch.n + ".</b> The other " + (ch.total - ch.pages.length) +
+          " pages are premium. " + (premiumReady(ch) ? "Get the full chapter below." : "They'll be available to buy or through Patreon once those open.") + "</p><div class=\"btn-row\">" + premiumOptions(true, ch) +
+          (next ? '<a class="btn btn--ghost" href="' + hash(state.i + 1, 1) + '">Preview Chapter ' + next.n + "</a>" : '<a class="btn btn--ghost" href="comics.html">Back to the library</a>') + "</div>";
+      } else if (last) {
         $("#chapter-end").innerHTML = next
-          ? "<p>End of Chapter " + ch.n + ".</p><div class=\"btn-row\"><a class=\"btn btn--primary\" href=\"" + hash(state.i + 1, 1) + "\">Start Chapter " + next.n + ": " + esc(next.title) + "</a>" + patreonBtn + "</div>"
+          ? "<p>End of Chapter " + ch.n + ".</p><div class=\"btn-row\"><a class=\"btn btn--primary\" href=\"" + hash(state.i + 1, 1) + "\">" + (next.premium ? "Preview" : "Start") + " Chapter " + next.n + ": " + esc(next.title) + "</a>" + patreonBtn + "</div>"
           : "<p>You are up to date. The next chapter is on the way.</p><div class=\"btn-row\">" + patreonBtn.replace("btn--secondary", "btn--primary") + '<a class="btn btn--ghost" href="comics.html">Back to the library</a></div>';
       }
       var after = ch.pages[state.p] || (next && next.pages[0]);
@@ -515,7 +552,7 @@
       if (p < 1) { if (!chs[i - 1]) return; i--; p = chs[i].pages.length; }
       goTo(i, p, step);
     }
-    chSel.innerHTML = chs.map(function (c, i) { return '<option value="' + i + '">Chapter ' + c.n + ": " + esc(c.title) + "</option>"; }).join("");
+    chSel.innerHTML = chs.map(function (c, i) { return '<option value="' + i + '">Chapter ' + c.n + ": " + esc(c.title) + (c.premium ? " (preview)" : "") + "</option>"; }).join("");
     chSel.addEventListener("change", function () { goTo(+this.value, 1, 0); });
     sel.addEventListener("change", function () { history.replaceState(null, "", hash(state.i, this.value)); state.p = +this.value; render(0); });
     $("#prev").addEventListener("click", function () { go(-1); });

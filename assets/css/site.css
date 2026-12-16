@@ -470,7 +470,7 @@ p { text-wrap: pretty; }
   .reader__ch-txt { display: none; }
   .reader__stage { touch-action: pan-y pinch-zoom; }
   .reader__controls { gap: 8px; }
-  .reader__controls .reader__select { flex: 0 0 auto; padding: 0 8px; }
+  .reader__controls .reader__select { flex: 0 1 auto; min-width: 0; padding: 0 8px; text-overflow: ellipsis; }
   .reader__end .btn { width: 100%; }
 }
 
@@ -587,3 +587,15 @@ p { text-wrap: pretty; }
 
 /* The Games band is short by design: let it hug its content instead of filling a screen. */
 body[data-page="home"] main > .section.section--purple { min-height: 0; padding-block: clamp(64px, 8vw, 112px); }
+
+/* Free / premium / upcoming chapter groups */
+.chapter-group + .chapter-group { margin-top: clamp(56px, 7vw, 96px); }
+.chapter-group__title { font-size: clamp(36px, 4vw, 52px); }
+.chapter-group__note { margin: 8px 0 24px; color: var(--muted); max-width: 60ch; }
+.chapter-group .btn-row { margin: -8px 0 28px; }
+.card__body > .tag { margin-bottom: 8px; }
+.card--upcoming .card__media img { filter: grayscale(1) brightness(.45); }
+.latest__body > .tag { margin-bottom: -2px; }
+.strip__tag { display: inline-block; margin-left: 6px; font: 400 12px/1 var(--f-label); font-style: normal; padding: 4px 6px 3px; border-radius: 3px; background: var(--purple); color: var(--white); vertical-align: middle; }
+.strip__tag--free { background: var(--gold); color: #120a1f; }
+.chapter-group__title + .grid { margin-top: 24px; }
