@@ -195,20 +195,21 @@ window.HECTIC = {
   // Shop (Fourthwall). Checkout and file delivery happen on Fourthwall; this site only links to it.
   // A product appears on the site only once BOTH its url (the live Fourthwall product page, https://)
   // and its price are filled in. Leave them "" until the product is public on Fourthwall.
+  // Prices are Fourthwall's US dollar prices (its base currency); never write fixed £ prices.
   // Preview unpublished products locally with http://127.0.0.1:8765/shop.html?draft
   // Chapter titles, covers and page counts come from comics above; write only what is on sale.
   shop: {
-    store: "", // the Fourthwall shop's home page, once it is public
+    store: "https://hecticmultiverse-shop.fourthwall.com/", // the Fourthwall shop's home page, once it is public
     products: [
       { id: "ch4-6", chapters: [4, 5, 6], name: "Hectic Adventures Chapters 4 to 6", featured: true,
-        format: "Digital edition (PDF)", price: "", url: "" },
-      { id: "ch4", chapters: [4], format: "Digital edition (PDF)", price: "", url: "" },
-      { id: "ch5", chapters: [5], format: "Digital edition (PDF)", price: "", url: "" },
-      { id: "ch6", chapters: [6], format: "Digital edition (PDF)", price: "", url: "" },
+        format: "Digital edition (PDF)", price: "US$6.49", url: "https://hecticmultiverse-shop.fourthwall.com/products/hectic-adventures-chapters-4-6-bundle" },
+      { id: "ch4", chapters: [4], format: "Digital edition (PDF)", price: "US$2.49", url: "https://hecticmultiverse-shop.fourthwall.com/products/hectic-adventures-chapter-4-competition-awaits" },
+      { id: "ch5", chapters: [5], format: "Digital edition (PDF)", price: "US$2.49", url: "https://hecticmultiverse-shop.fourthwall.com/products/hectic-adventures-chapter-5-inkshades-backstory" },
+      { id: "ch6", chapters: [6], format: "Digital edition (PDF)", price: "US$2.49", url: "https://hecticmultiverse-shop.fourthwall.com/products/hectic-adventures-chapter-6-the-start-of-an-empire" },
       // Volume 1 complete edition: add once Volume 1 is finished, e.g.
       // { id: "v1", chapters: [1, 2, 3, 4, 5, 6, 7], name: "Hectic Adventures Volume 1", format: "...", price: "", url: "" },
     ],
     // Merch and printed comics: each shows only once it has a url and a price.
-    items: [], // e.g. { name: "InkShade tee", price: "£22", image: "assets/img/...", url: "https://..." }
+    items: [], // e.g. { name: "InkShade tee", price: "US$22", image: "assets/img/...", url: "https://..." }
   },
 };
